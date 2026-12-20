@@ -148,3 +148,50 @@ h1{margin:.27em 0 .18em;font-size:clamp(3rem,10.3vw,8.5rem);line-height:.95;lett
 .contact-avatar-heading{display:flex;align-items:center;gap:.7rem;margin-bottom:.5rem}
 .contact-avatar-heading img{width:3.25rem;height:3.25rem;border-radius:.35rem;border:1px solid var(--line);flex:none}
 .contact-avatar-heading h3{margin:0}
+
+/* Wide-home preview: keep narrow-screen layout and native controls unchanged. */
+@media (min-width:64rem) {
+ .home-main {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+  gap:clamp(1rem,1.7vw,1.45rem);
+ }
+ .home-main > .intro-home,
+ .home-main > .section[aria-labelledby="selected-work"] {grid-column:1 / -1}
+ .home-main > .intro-home {padding-block:clamp(2.25rem,4.6vw,4.25rem) clamp(.95rem,1.9vw,1.8rem)}
+ .home-main > .intro-home h1 {font-size:clamp(5rem,8.2vw,7.35rem)}
+ .home-main > .section {min-width:0;padding:clamp(1.35rem,2.8vw,2.2rem)}
+ .home-main > .section+.section {margin-top:0}
+
+ .home-main .work-project {
+  grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);
+  gap:clamp(1.5rem,3.2vw,2.75rem);
+ }
+
+ .home-main > .offer-section {grid-template-columns:minmax(0,1fr);align-content:start;gap:.85rem}
+ .home-main .offer-head p {max-width:none}
+ .home-main .service-disclosure {align-self:start;border:1px solid var(--line);border-radius:.4rem}
+ .home-main .service-disclosure > summary {border-radius:.35rem;padding-inline:.85rem}
+ .home-main .service-disclosure[open] > summary {border-radius:.35rem .35rem 0 0;background:#f3f3f3}
+ .home-main .service-disclosure > summary:focus-visible {outline-offset:-3px}
+ .home-main .service-disclosure > summary:active {background:#e6e6e6}
+ .home-main .service-disclosure .offer-list {padding-inline:.85rem}
+
+ .home-main .about-grid,
+ .home-main .contact-grid {grid-template-columns:minmax(0,1fr);gap:1.05rem}
+ .home-main .section-head {margin-bottom:1.25rem}
+}
+
+@media (min-width:64rem) and (hover:hover) {
+ .home-main .service-disclosure > summary:hover {background:#ededed}
+ .home-main .service-disclosure > summary:active {background:#e6e6e6}
+}
+
+@keyframes name-enter-desktop {
+ from {opacity:0;transform:translateX(-1.8rem)}
+ to {opacity:1;transform:none}
+}
+@media (min-width:64rem) and (prefers-reduced-motion:no-preference) {
+ .home-main > .intro-home h1 {animation:name-enter-desktop 520ms 55ms cubic-bezier(.22,.78,.3,1) both}
+}
