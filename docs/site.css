@@ -195,3 +195,27 @@ h1{margin:.27em 0 .18em;font-size:clamp(3rem,10.3vw,8.5rem);line-height:.95;lett
 @media (min-width:64rem) and (prefers-reduced-motion:no-preference) {
  .home-main > .intro-home h1 {animation:name-enter-desktop 520ms 55ms cubic-bezier(.22,.78,.3,1) both}
 }
+
+
+/* Services and Pricing are individually full-width on desktop. */
+.service-disclosure:not([open]) .services-hide,
+.service-disclosure[open] .services-show {display:none}
+@media (min-width:64rem) {
+ .home-main>.offer-section {grid-column:1 / -1}
+ .home-main .service-disclosure .offer-list {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  padding:0;
+ }
+ .home-main .service-disclosure .offer-row {min-width:0;padding:1rem 1.1rem;border-bottom:0}
+ .home-main .service-disclosure .offer-row+.offer-row {border-inline-start:1px solid var(--line)}
+ .home-main .price-summary {
+  display:grid;
+  grid-template-columns:minmax(14rem,.8fr) minmax(0,1.2fr);
+  column-gap:clamp(1.5rem,3vw,3rem);
+  align-items:start;
+ }
+ .home-main .price-line {grid-row:1 / span 2}
+ .home-main .price-summary p+p {margin-top:0;max-width:62ch}
+ .home-main .price-summary>.text-link {justify-self:start}
+}
